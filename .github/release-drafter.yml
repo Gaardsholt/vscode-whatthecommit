@@ -2,18 +2,18 @@ name-template: "$RESOLVED_VERSION"
 tag-template: "$RESOLVED_VERSION"
 categories:
   - title: Breaking Changes 💥
-    labels:
-      - breaking-change
+    when:
+      label: breaking-change
   - title: New Features 🎉
-    labels:
-      - feature
+    when:
+      label: feature
   - title: Bug Fixes 🐛
-    labels:
-      - bug-fix
+    when:
+      label: bug-fix
   - title: Other Changes 🛠
   - title: Dependencies 📌
-    labels:
-      - dependencies
+    when:
+      label: dependencies
   - type: version-resolver
     semver-increment: patch
     exclusive: true
