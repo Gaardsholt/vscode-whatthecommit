@@ -1,12 +1,13 @@
 .vscode/**
 .vscode-test/**
+.vscode-test-web/**
 .github/**
 src/**
+test/**
 node_modules/**
 .gitignore
-webpack.config.js
+esbuild.mjs
 tsconfig.json
-.eslintrc.json
-**/*.map
-.circleci
 eslint.config.mjs
+**/*.map
+**/.DS_Store

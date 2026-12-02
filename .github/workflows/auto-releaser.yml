@@ -8,24 +8,34 @@ on:
     # At 13:37 on day-of-month 7.
     - cron: '37 13 7 * *'
 
-permissions:
-  contents: write
-
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.publish_draft.outputs.tag }}
     steps:
-      - uses: cardinalby/git-get-release-action@v1
-        id: get_release
+      - name: Publish latest draft release
+        id: publish_draft
         env:
-          GITHUB_TOKEN: ${{ github.token }}
-        with:
-          latest: true
-          draft: true
-          doNotFailIfNotFound: true
-      - uses: eregon/publish-release@v1
-        if: steps.get_release.outputs.id != ''
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          release_id: ${{ steps.get_release.outputs.id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft --jq '[.[] | select(.isDraft)] | first | .tagName // empty')
+          if [ -z "$tag" ]; then
+            echo "No draft release found. Skipping."
+            exit 0
+          fi
+          echo "Publishing draft release $tag"
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: release
+    if: ${{ needs.release.outputs.tag != '' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build.yml
+    with:
+      release_tag: ${{ needs.release.outputs.tag }}
+    secrets: inherit

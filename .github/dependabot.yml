@@ -17,6 +17,8 @@ updates:
         - "typescript-eslint"
         - "eslint"
         - "@eslint/*"
+    ignore:
+      - dependency-name: "@types/vscode"
   - package-ecosystem: "github-actions" # See documentation for possible values
     directory: "/" # Location of package manifests
     schedule:
