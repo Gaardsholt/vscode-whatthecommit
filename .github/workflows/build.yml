@@ -29,16 +29,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Typecheck
-        run: npm run check-types
+      - parallel:
+          - name: Typecheck
+            run: npm run check-types
 
-      - name: Lint and test
-        run: |
-          npm run lint
-          npm test
+          - name: Lint
+            run: npm run lint
 
-      - name: Build desktop and web bundles
-        run: node esbuild.mjs --production
+          - name: Test
+            run: npm test
+
+          - name: Build desktop and web bundles
+            run: node esbuild.mjs --production
 
       - name: Package vscode extension
         run: npm run package
