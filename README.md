@@ -1,14 +1,47 @@
 # vscode-WhatTheCommit
 
-[![CircleCI](https://img.shields.io/circleci/build/gh/Gaardsholt/vscode-whatthecommit)](https://circleci.com/gh/Gaardsholt/vscode-whatthecommit)
-[![CircleCI](https://img.shields.io/visual-studio-marketplace/i/Gaardsholt.vscode-whatthecommit)](https://marketplace.visualstudio.com/items?itemName=Gaardsholt.vscode-whatthecommit)
+[![Build](https://github.com/Gaardsholt/vscode-whatthecommit/actions/workflows/build.yml/badge.svg)](https://github.com/Gaardsholt/vscode-whatthecommit/actions/workflows/build.yml)
+[![Visual Studio Marketplace Installs](https://vsmarketplacebadges.dev/installs/Gaardsholt.vscode-whatthecommit.svg)](https://marketplace.visualstudio.com/items?itemName=Gaardsholt.vscode-whatthecommit)
 
-This extension will fetch your next commit message from WhatTheCommit.com
+Fetch your next commit message from [WhatTheCommit.com](https://whatthecommit.com) directly into the VS Code Git commit input box. Works in both VS Code Desktop and VS Code for the Web (`vscode.dev` and `github.dev`).
 
-All credits regarding the commit messages goes to https://github.com/ngerakines/commitment
+All credits for the commit messages go to [ngerakines/commitment](https://github.com/ngerakines/commitment).
 
-![alt text](resources/images/demo.gif "Extension demo")
+![WhatTheCommit extension demo](resources/images/demo.gif "Extension demo")
 
 ## Download
 
-Can be downloaded from [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Gaardsholt.vscode-whatthecommit)
+Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Gaardsholt.vscode-whatthecommit).
+
+## Usage
+
+1. Open a folder containing a Git repository.
+2. Click the WhatTheCommit icon in the Source Control title bar, or run `WhatTheCommit: Get Commit Message` from the Command Palette.
+3. The fetched commit message fills the Git commit input box.
+
+## Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `wtc.addPermalink` | `boolean` | `false` | Append the WhatTheCommit permalink below the commit message. |
+
+## Requirements
+
+- VS Code 1.96.0 or newer
+- Built-in VS Code Git extension (`vscode.git`) enabled
+
+## Development
+
+```bash
+npm install
+npm run compile
+```
+
+Available scripts:
+
+- `npm run check-types` runs TypeScript type checking (`tsc --noEmit`).
+- `npm run lint` runs ESLint.
+- `npm run compile` type checks, lints, and builds desktop and web bundles with esbuild.
+- `npm run watch` rebuilds desktop and web bundles on file changes.
+- `npm run package` builds a `.vsix` package with `vsce`.
+- `npm run run-in-browser` launches the extension in VS Code for the Web using Chromium.

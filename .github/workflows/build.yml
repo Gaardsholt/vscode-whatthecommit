@@ -14,20 +14,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: "package.json"
+          cache: "npm"
 
       - name: Update version
         if: ${{ github.event_name == 'release' }}
         run: npm version --no-git-tag-version ${{ github.ref_name }}
 
-      - name: NPM install
+      - name: Install dependencies
         run: npm ci
 
-      - name: Compile
-        run: npm run compile
+      - name: Typecheck
+        run: npm run check-types
 
-      - name: Compile web
-        run: npm run compile-web
+      - name: Lint
+        run: npm run lint
+
+      - name: Build desktop and web bundles
+        run: node esbuild.mjs --production
 
       - name: Package vscode extension
         run: npm run package

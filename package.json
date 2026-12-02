@@ -15,15 +15,13 @@
     "url": "https://github.com/Gaardsholt/vscode-whatthecommit/issues"
   },
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.96.0",
+    "node": "24.x"
   },
   "categories": [
     "SCM Providers"
   ],
-  "activationEvents": [
-    "onExtension:vscode.git",
-    "onStartupFinished"
-  ],
+  "activationEvents": [],
   "extensionKind": [
     "ui",
     "workspace"
@@ -63,33 +61,25 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile && npm run compile-web",
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run check-types && npm run lint && node esbuild.mjs --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint .",
+    "compile": "npm run check-types && npm run lint && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
     "package": "vsce package --no-dependencies",
-    "deploy": "vsce publish --allow-star-activation",
-    "compile-web": "webpack --mode production",
-    "watch-web": "webpack --mode development --watch",
+    "deploy": "vsce publish",
     "run-in-browser": "vscode-test-web --browserType=chromium --extensionDevelopmentPath=. ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^25.9.1",
-    "@types/vscode": "^1.85.0",
-    "@types/webpack-env": "^1.18.8",
-    "@typescript-eslint/eslint-plugin": "^8.71.0",
-    "@typescript-eslint/parser": "^8.71.0",
+    "@types/vscode": "^1.96.0",
     "@vscode/test-web": "^0.0.81",
     "@vscode/vsce": "^4.0.0",
-    "assert": "^2.1.0",
+    "esbuild": "^0.25.0",
     "eslint": "^10.11.0",
-    "mocha": "^12.0.3",
-    "process": "^0.11.10",
-    "ts-loader": "^9.6.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.0",
-    "webpack": "^5.111.1",
-    "webpack-cli": "^7.2.3"
+    "typescript-eslint": "^8.71.0"
   },
   "dependencies": {}
 }

@@ -1,12 +1,13 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
-    "target": "ES2020",
-    "outDir": "out/desktop",
-    "lib": ["ES2020", "dom"],
-    "sourceMap": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
     "rootDir": "src",
     "strict": true,
+    "noEmit": true,
     "skipLibCheck": true
-  }
+  },
+  "include": ["src"]
 }
