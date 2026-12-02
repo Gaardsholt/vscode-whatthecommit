@@ -21,8 +21,8 @@ Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.co
 
 ## Settings
 
-| Setting | Type | Default | Description |
-| --- | --- | --- | --- |
+| Setting            | Type      | Default | Description                                                  |
+| ------------------ | --------- | ------- | ------------------------------------------------------------ |
 | `wtc.addPermalink` | `boolean` | `false` | Append the WhatTheCommit permalink below the commit message. |
 
 ## Requirements
