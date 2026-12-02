@@ -32,8 +32,10 @@ jobs:
       - name: Typecheck
         run: npm run check-types
 
-      - name: Lint
-        run: npm run lint
+      - name: Lint and test
+        run: |
+          npm run lint
+          npm test
 
       - name: Build desktop and web bundles
         run: node esbuild.mjs --production

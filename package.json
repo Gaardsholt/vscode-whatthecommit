@@ -64,6 +64,7 @@
     "vscode:prepublish": "npm run check-types && npm run lint && node esbuild.mjs --production",
     "check-types": "tsc --noEmit",
     "lint": "eslint .",
+    "test": "node --test",
     "compile": "npm run check-types && npm run lint && node esbuild.mjs",
     "watch": "node esbuild.mjs --watch",
     "package": "vsce package --no-dependencies",
@@ -72,6 +73,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.1",
     "@types/node": "^25.9.1",
     "@types/vscode": "^1.96.0",
     "@vscode/test-web": "^0.0.81",

@@ -41,7 +41,12 @@ Available scripts:
 
 - `npm run check-types` runs TypeScript type checking (`tsc --noEmit`).
 - `npm run lint` runs ESLint.
+- `npm test` runs the ESLint rule tests.
 - `npm run compile` type checks, lints, and builds desktop and web bundles with esbuild.
 - `npm run watch` rebuilds desktop and web bundles on file changes.
 - `npm run package` builds a `.vsix` package with `vsce`.
 - `npm run run-in-browser` launches the extension in VS Code for the Web using Chromium.
+
+The ESLint check requires `engines.vscode` and `devDependencies["@types/vscode"]`
+in `package.json` to match. Install the VS Code ESLint extension to see this error
+while editing the file. Update both values together when raising the minimum VS Code version.

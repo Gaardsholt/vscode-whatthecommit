@@ -3,6 +3,7 @@
 .vscode-test-web/**
 .github/**
 src/**
+test/**
 node_modules/**
 .gitignore
 esbuild.mjs
