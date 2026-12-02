@@ -5,6 +5,12 @@ on:
     types:
       - published
   pull_request:
+  workflow_call:
+    inputs:
+      release_tag:
+        description: "Release tag to build and publish"
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -15,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release_tag || '' }}
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -23,8 +31,10 @@ jobs:
           cache: "npm"
 
       - name: Update version
-        if: ${{ github.event_name == 'release' }}
-        run: npm version --no-git-tag-version ${{ github.ref_name }}
+        if: ${{ github.event_name == 'release' || inputs.release_tag != '' }}
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: npm version --no-git-tag-version "$RELEASE_TAG"
 
       - name: Install dependencies
         run: npm ci
@@ -46,7 +56,7 @@ jobs:
         run: npm run package
 
       - name: Publish to marketplace
-        if: ${{ github.event_name == 'release' }}
+        if: ${{ github.event_name == 'release' || inputs.release_tag != '' }}
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: npm run deploy
