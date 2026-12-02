@@ -1,6 +1,7 @@
 # vscode-WhatTheCommit
 
 [![Build](https://github.com/Gaardsholt/vscode-whatthecommit/actions/workflows/build.yml/badge.svg)](https://github.com/Gaardsholt/vscode-whatthecommit/actions/workflows/build.yml)
+[![Visual Studio Marketplace Version](https://vsmarketplacebadges.dev/version/Gaardsholt.vscode-whatthecommit.svg)](https://marketplace.visualstudio.com/items?itemName=Gaardsholt.vscode-whatthecommit)
 [![Visual Studio Marketplace Installs](https://vsmarketplacebadges.dev/installs/Gaardsholt.vscode-whatthecommit.svg)](https://marketplace.visualstudio.com/items?itemName=Gaardsholt.vscode-whatthecommit)
 
 Fetch your next commit message from [WhatTheCommit.com](https://whatthecommit.com) directly into the VS Code Git commit input box. Works in both VS Code Desktop and VS Code for the Web (`vscode.dev` and `github.dev`).
