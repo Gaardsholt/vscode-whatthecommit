@@ -44,12 +44,42 @@ export default defineConfig(
               };
             },
           },
+          "node-version-alignment": {
+            create(context) {
+              function member(object, name) {
+                return object?.type === "Object"
+                  ? object.members.find((entry) => entry.name.value === name)
+                  : undefined;
+              }
+
+              return {
+                Document(node) {
+                  const engine = member(member(node.body, "engines")?.value, "node");
+                  const types = member(member(node.body, "devDependencies")?.value, "@types/node");
+                  const major = (value) =>
+                    value?.type === "String"
+                      ? value.value.match(/^(?:\^|~)?(\d+)(?:\.(?:\d+|x|\*)(?:\.(?:\d+|x|\*))?)?$/)?.[1]
+                      : undefined;
+                  const engineMajor = major(engine?.value);
+                  const typesMajor = major(types?.value);
+
+                  if (!engineMajor || engineMajor !== typesMajor) {
+                    context.report({
+                      node: types?.value ?? engine?.value ?? node.body,
+                      message: 'engines.node and devDependencies["@types/node"] must declare the same single major version.',
+                    });
+                  }
+                },
+              };
+            },
+          },
         },
       },
     },
     language: "json/json",
     rules: {
       "local/vscode-version-alignment": "error",
+      "local/node-version-alignment": "error",
     },
   },
   {
