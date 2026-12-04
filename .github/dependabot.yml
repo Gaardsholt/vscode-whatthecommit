@@ -19,6 +19,9 @@ updates:
         - "@eslint/*"
     ignore:
       - dependency-name: "@types/vscode"
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
   - package-ecosystem: "github-actions" # See documentation for possible values
     directory: "/" # Location of package manifests
     schedule:

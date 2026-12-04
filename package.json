@@ -74,7 +74,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@eslint/json": "^2.1.1",
-    "@types/node": "^25.9.1",
+    "@types/node": "^24.19.4",
     "@types/vscode": "^1.96.0",
     "@vscode/test-web": "^0.0.81",
     "@vscode/vsce": "^4.1.1",
