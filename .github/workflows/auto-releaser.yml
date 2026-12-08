@@ -35,7 +35,7 @@ jobs:
     if: ${{ needs.release.outputs.tag != '' }}
     permissions:
       contents: read
+      id-token: write
     uses: ./.github/workflows/build.yml
     with:
       release_tag: ${{ needs.release.outputs.tag }}
-    secrets: inherit
